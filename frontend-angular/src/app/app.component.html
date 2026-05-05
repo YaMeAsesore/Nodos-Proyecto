@@ -1,0 +1,55 @@
+<h1>Gestión de Clientes</h1>
+
+<div class="container">
+
+  
+  <div class="card">
+    <h2>Agregar Cliente</h2>
+    <form (ngSubmit)="agregarCliente()">
+      <input
+        type="text"
+        [(ngModel)]="nuevoNombre"
+        name="nombre"
+        placeholder="Nombre del cliente"
+        [disabled]="agregando"
+      />
+      <button type="submit" [disabled]="agregando || !nuevoNombre.trim()">
+        {{ agregando ? 'Agregando...' : 'Agregar' }}
+      </button>
+    </form>
+    <p class="error-msg" *ngIf="error">{{ error }}</p>
+  </div>
+
+  
+  <div class="card">
+    <h2>Lista de Clientes</h2>
+
+    <p class="loading-msg" *ngIf="cargando">Cargando clientes...</p>
+
+    <p class="empty-msg" *ngIf="!cargando && clientes.length === 0">
+      No hay clientes registrados aún.
+    </p>
+
+    <table *ngIf="!cargando && clientes.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cliente of clientes">
+          <td>{{ cliente.id }}</td>
+          <td>{{ cliente.nombre }}</td>
+          <td>
+            <button class="btn-delete" (click)="eliminarCliente(cliente.id)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
